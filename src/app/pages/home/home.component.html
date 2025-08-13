@@ -1,0 +1,84 @@
+<!-- HERO -->
+<section class="hero">
+  <img src="assets/hero-bg.jpg" alt="Hero Background" class="bg-image" />
+
+  <div class="overlay">
+    <div class="hero-content animate-fade-in">
+      <h1>Innovating the Future of <br> Technology</h1>
+      <p class="subtitle">
+        Pioneering
+        <span class="rotator">
+          <span *ngFor="let k of focusKeywords; let i = index" [style.--i]="i">{{ k }}</span>
+        </span>
+      </p>
+
+      <div class="hero-cta">
+        <a routerLink="/products" class="cta-button glow">🚀 Explore Our Products</a>
+        <a routerLink="/contact" class="cta-button outline">📩 Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section-padding gradient-section animate-slide-up">
+  <div class="container">
+    <h2 class="section-title">Who We Are</h2>
+    <img src="assets/about.jpg" alt="About GT Tech" class="section-image">
+    <p class="center">
+      GT Tech is a sister company of Centurion University and Gram Tarang Employability Training Services.
+      We deliver solutions across <strong>3D Printing</strong>, <strong>Electric Vehicles</strong>,
+      and <strong>Smart Manufacturing</strong>, collaborating with leaders like
+      Dassault Systèmes, AWS, Ashok Leyland, and Tata Motors.
+    </p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products section-padding">
+  <div class="container">
+    <h2 class="section-title">Our Products</h2>
+    <div class="product-list">
+      <div class="product-card glass animate-zoom-in" *ngFor="let p of products">
+        <div class="img-wrap">
+          <img [src]="p.img" [alt]="p.name">
+        </div>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.desc }}</p>
+        <a [routerLink]="p.link" class="btn">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission section-padding gradient-section animate-slide-up">
+  <div class="container">
+    <h2 class="section-title">Our Mission</h2>
+    <img src="assets/mission.jpg" alt="Mission" class="section-image">
+    <p class="center">
+      We digitize design-to-manufacturing with <strong>additive manufacturing</strong>, <strong>AI</strong>,
+      <strong>robotics</strong>, and <strong>automation</strong>—helping industry and academia build
+      sustainable, future-ready capabilities.
+    </p>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners section-padding">
+  <div class="container">
+    <h2 class="section-title">Our Partners</h2>
+    <div class="partner-logos">
+      <img *ngFor="let partner of partners" [src]="partner.img" [alt]="partner.alt">
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="contact-cta section-padding">
+  <div class="container animate-fade-in">
+    <h2>Ready to collaborate?</h2>
+    <p class="center">Let’s build the next generation of mobility & manufacturing together.</p>
+    <a routerLink="/contact" class="cta-button glow">📩 Contact Us</a>
+  </div>
+</section>
